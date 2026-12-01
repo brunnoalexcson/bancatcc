@@ -63,8 +63,31 @@ O banco já vem populado para demonstrar as telas:
 
 - **`exigeCorrecoes` em `avaliacoes`:** campo adicionado ao MER. O RF14 define o resultado `APROVADO_COM_RESSALVAS` quando algum membro exige correções, mas a entidade `AVALIACAO` não tinha onde registrar essa informação.
 - **`senha` em vez de `senha_hash`:** a autenticação é simulada, sem criptografia, conforme permitido no enunciado.
-- **Arquivos PDF:** o JSON Server não armazena arquivos, então `arquivos` guarda apenas os metadados (nome, tamanho, tipo, versão e data), e `caminhoStorage` fica `null`.
+- **Arquivos PDF:** o JSON Server não armazena arquivos, então `arquivos` guarda apenas os metadados (nome, tamanho, tipo, versão e data).
 - **Co-orientador como suplente:** no TCC 1, o co-orientador aparece como suplente da banca, porque os dados de teste têm apenas 4 professores e cada banca precisa de 4 membros diferentes.
+
+## Campos opcionais: `?` em vez de `| null`
+
+Os campos que podem ficar vazios (co-orientador, sala de uma banca remota, link remoto, nota final e resultado de uma banca ainda não realizada, prazo de correções, data de resposta ao convite e caminho do arquivo) foram tipados nas interfaces como **propriedades opcionais**, com `?`:
+
+```ts
+salaId?: number;
+notaFinal?: number;
+```
+
+A escolha segue o material de TypeScript da disciplina, que recomenda **não usar `null` e `undefined` como tipos explícitos**, por poderem causar confusão ao verificar a ausência de valores, e apresenta o `?` como a forma de declarar que uma propriedade pode ou não estar presente no objeto. O exemplo de model `Banca` do enunciado segue o mesmo padrão (`notaFinal?: number`).
+
+**Consequência no `db.json`:** com `?`, um campo vazio deve ficar **ausente** do registro, e não com valor `null`. Por isso, os campos que estavam como `null` foram removidos:
+
+| Coleção | Registros | Campos removidos |
+|---|---|---|
+| `tccs` | 2 | `coorientadorId` |
+| `arquivos` | 1, 2 e 3 | `caminhoStorage` |
+| `bancas` | 1 | `linkRemoto`, `notaFinal`, `resultado`, `prazoCorrecoes` |
+| `bancas` | 2 | `linkRemoto`, `prazoCorrecoes` |
+| `membrosBanca` | 2, 3 e 4 | `respondidoEm` |
+
+Assim, o que a API devolve corresponde ao que as interfaces descrevem: um campo ausente chega como `undefined`. As interfaces continuam declarando todos os atributos do MER; os campos ausentes são apenas os opcionais.
 
 ## Requisitos funcionais
 
@@ -98,3 +121,4 @@ O banco já vem populado para demonstrar as telas:
 | 01/12/2026 | 01:41 | Adiciona db.json populado e script api do JSON Server | Banco de dados com as 14 coleções do MER e dados de teste (7 usuários, 2 alunos, 4 professores, 5 cursos, 3 salas, 1 período, 2 TCCs, 3 arquivos, 2 bancas, 8 membros e 3 avaliações). Script `npm run api` na porta 3001. |
 | 01/12/2026 | 02:10 | Substitui README padrão do Vite pela documentação do projeto | README com descrição do sistema, instruções de execução, usuários de teste, dados do `db.json`, decisões e extensões do MER, lista dos requisitos RF01–RF18 e histórico de versões. |
 | 01/12/2026 | 11:35 | Configura strict no tsconfig e remove página de demonstração do Vite | `strict: true` explícito no `tsconfig.app.json`, criação do `vite-env.d.ts` (estrutura obrigatória), remoção dos arquivos de exemplo do template, `lang="pt-BR"` e título BancaTCC no `index.html`. |
+| 01/12/2026 | 17:27 | Torna opcionais os campos vazios do db.json seguindo o material de TypeScript | Campos vazios removidos do `db.json` em vez de `null` (13 campos em `tccs`, `arquivos`, `bancas` e `membrosBanca`), para corresponder às propriedades opcionais (`?`) das interfaces. Seção explicativa no README. |

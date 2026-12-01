@@ -175,7 +175,6 @@
             "id": 2,
             "alunoId": 2,
             "orientadorId": 3,
-            "coorientadorId": null,
             "periodoId": 1,
             "titulo": "Monitoramento de redes locais com SNMP e painel web em tempo real",
             "resumo": "Este trabalho desenvolve uma ferramenta que coleta dados de dispositivos de rede via SNMP e os exibe em um painel web, permitindo identificar falhas e gargalos de forma rápida.",
@@ -192,7 +191,6 @@
             "tipo": "PRE_BANCA",
             "versao": 1,
             "nomeOriginal": "tcc_anaclara_v1.pdf",
-            "caminhoStorage": null,
             "mimeType": "application/pdf",
             "tamanhoBytes": 4300000,
             "hashSha256": "09989ead4518934524896f0bc7ecff5830b130095d258e2448d2be818cfab460",
@@ -207,7 +205,6 @@
             "tipo": "PRE_BANCA",
             "versao": 2,
             "nomeOriginal": "tcc_anaclara_v2.pdf",
-            "caminhoStorage": null,
             "mimeType": "application/pdf",
             "tamanhoBytes": 4800000,
             "hashSha256": "767da6a20169e44026303f17507003dbc34bb2555e52b636ce79b1346e42ad45",
@@ -222,7 +219,6 @@
             "tipo": "PRE_BANCA",
             "versao": 1,
             "nomeOriginal": "tcc_bruno_v1.pdf",
-            "caminhoStorage": null,
             "mimeType": "application/pdf",
             "tamanhoBytes": 3100000,
             "hashSha256": "716a239b7c8b11d4e623561a45830813930f1fafa52a6923ed73660bb2c06f23",
@@ -264,11 +260,7 @@
             "dataHoraInicio": "2026-12-10T10:00:00",
             "duracaoMinutos": 90,
             "modalidade": "PRESENCIAL",
-            "linkRemoto": null,
             "status": "SOLICITADA",
-            "notaFinal": null,
-            "resultado": null,
-            "prazoCorrecoes": null,
             "criadoEm": "2026-11-18T14:00:00"
         },
         {
@@ -279,11 +271,9 @@
             "dataHoraInicio": "2026-11-25T14:00:00",
             "duracaoMinutos": 90,
             "modalidade": "PRESENCIAL",
-            "linkRemoto": null,
             "status": "REALIZADA",
             "notaFinal": 8.5,
             "resultado": "APROVADO",
-            "prazoCorrecoes": null,
             "criadoEm": "2026-11-16T09:00:00"
         }
     ],
@@ -301,24 +291,21 @@
             "bancaId": 1,
             "professorId": 3,
             "papel": "AVALIADOR",
-            "statusConvite": "PENDENTE",
-            "respondidoEm": null
+            "statusConvite": "PENDENTE"
         },
         {
             "id": 3,
             "bancaId": 1,
             "professorId": 4,
             "papel": "AVALIADOR",
-            "statusConvite": "PENDENTE",
-            "respondidoEm": null
+            "statusConvite": "PENDENTE"
         },
         {
             "id": 4,
             "bancaId": 1,
             "professorId": 2,
             "papel": "SUPLENTE",
-            "statusConvite": "PENDENTE",
-            "respondidoEm": null
+            "statusConvite": "PENDENTE"
         },
         {
             "id": 5,
