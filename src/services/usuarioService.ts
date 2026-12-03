@@ -8,5 +8,7 @@ export const usuarioService = {
         request<Usuario>('/usuarios', { method: 'POST', body: JSON.stringify(dados) }),
     atualizar: (id: number, dados: Partial<Usuario>) =>
         request<Usuario>(`/usuarios/${id}`, { method: 'PATCH', body: JSON.stringify(dados) }),
-    excluir: (id: number) => request<void>(`/usuarios/${id}`, { method: 'DELETE' })
+    excluir: (id: number) => request<void>(`/usuarios/${id}`, { method: 'DELETE' }),
+    buscarPorEmailESenha: (email: string, senha: string) => 
+        request<Usuario[]>(`/usuarios?email=${encodeURIComponent(email)}&senha=${encodeURIComponent(senha)}`)
 }
