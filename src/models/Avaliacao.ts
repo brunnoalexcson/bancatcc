@@ -11,4 +11,17 @@ export interface Avaliacao {
 
 export type NovaAvaliacao = Omit<Avaliacao, 'id'>;
 
-// nota de 0 a 10. Inclui as regras de cálculo da nota final (RF14)
+// RF14 - Média das notas. Recebe APENAS as avaliações dos membros titulares
+export function calcularNotaFinal(avaliacoes: Avaliacao[]): number {
+    if (avaliacoes.length === 0){
+        return 0;
+    }
+
+    const soma = avaliacoes.reduce((total, avaliacao) => total + avaliacao.nota, 0);
+    return Math.round((soma/avaliacoes.length) * 100) / 100;
+}
+
+// RF14 - Verdadeiro se pelo menos um membro marcou "exigir correções"
+export function algumMembroExigeCorrecoes(avaliacoes: Avaliacao[]): boolean {
+    return avaliacoes.some((avaliacao) => avaliacao.exigeCorrecoes);
+}
