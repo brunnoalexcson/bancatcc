@@ -2,6 +2,7 @@ import { request } from './api';
 import type { ArquivoTcc, NovoArquivoTcc } from '../models/ArquivoTcc';
 
 export const arquivoService = {
+    listar: () => request<ArquivoTcc[]>('/arquivos?_sort=versao&_order=desc'),
     buscarPorId: (id: number) => request<ArquivoTcc>(`/arquivos/${id}`),
     criar: (dados: NovoArquivoTcc) =>
         request<ArquivoTcc>('/arquivos', { method: 'POST', body: JSON.stringify(dados) }),

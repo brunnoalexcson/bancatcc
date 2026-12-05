@@ -53,3 +53,10 @@ export function horariosSobrepostos(inicioA: string, duracaoA: number, inicioB: 
     const fimB = comecoB + duracaoB * 60000;
     return comecoA < fimB && comecoB < fimA;
 }
+
+// RF11 - Diz se o horário conflita com alguma banca da lista (ignora as canceladas e a própria banca)
+export function existeConflitoDeHorario(bancas: Banca[], inicio: string, duracao: number, ignorarId?: number): boolean {
+    return bancas.some((banca) => banca.id !== ignorarId
+        && banca.status !== 'CANCELADA'
+        && horariosSobrepostos(inicio, duracao, banca.dataHoraInicio, banca.duracaoMinutos));
+}

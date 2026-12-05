@@ -12,7 +12,7 @@ interface SidebarProps {
 
 export default function Sidebar({ itens }: SidebarProps) {
     return (
-        <aside className="bg-dark text-white p-3 min-vh-100" style={{ width: 240 }}>
+        <aside className="bg-dark text-white p-3" style={{ minWidth: 240 }}>
             <h5 className="mb-4">
                 <i className="bi bi-mortarboard-fill me-2" />
                 BancaTCC
