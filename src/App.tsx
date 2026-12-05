@@ -5,6 +5,7 @@ import type { ItemMenu } from './components/Sidebar';
 import type { PerfilUsuario } from './models/Usuario';
 import { authService } from './services/authService';
 import Login from './pages/Login';
+import Cadastro from './pages/Cadastro';
 import PainelAluno from './pages/PainelAluno';
 import EnvioPdf from './pages/EnvioPdf';
 import SolicitarBanca from './pages/SolicitarBanca';
@@ -14,6 +15,8 @@ import AgendaBancas from './pages/AgendaBancas';
 import Salas from './pages/Salas';
 import Periodos from './pages/Periodos';
 import Professores from './pages/Professores';
+import Cursos from './pages/Cursos';
+import Alunos from './pages/Alunos';
 
 const menus: Record<PerfilUsuario, ItemMenu[]> = {
     ALUNO: [
@@ -29,7 +32,9 @@ const menus: Record<PerfilUsuario, ItemMenu[]> = {
         { rotulo: 'Agenda de bancas', caminho: '/agenda', icone: 'bi-calendar-week' },
         { rotulo: 'Salas', caminho: '/salas', icone: 'bi-door-open' },
         { rotulo: 'Períodos letivos', caminho: '/periodos', icone: 'bi-calendar-range' },
-        { rotulo: 'Professores', caminho: '/professores', icone: 'bi-person-badge' }
+        { rotulo: 'Professores', caminho: '/professores', icone: 'bi-person-badge' },
+        { rotulo: 'Cursos', caminho: '/cursos', icone: 'bi-book' },
+        { rotulo: 'Alunos', caminho: '/alunos', icone: 'bi-person-vcard' }
     ]
 };
 
@@ -81,6 +86,7 @@ export default function App() {
     return (
         <Routes>
             <Route path="/login" element={<Login />} />
+            <Route path="/cadastro" element={<Cadastro />} />
             <Route element={<AreaLogada perfil="ALUNO" />}>
                 <Route path="/meu-tcc" element={<PainelAluno />} />
                 <Route path="/envio-pdf" element={<EnvioPdf />} />
@@ -95,6 +101,8 @@ export default function App() {
                 <Route path="/salas" element={<Salas />} />
                 <Route path="/periodos" element={<Periodos />} />
                 <Route path="/professores" element={<Professores />} />
+                <Route path="/cursos" element={<Cursos />} />
+                <Route path="/alunos" element={<Alunos />} />
             </Route>
             <Route path="*" element={<Redirecionar />} />
         </Routes>

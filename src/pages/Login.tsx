@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Alert from '../components/Alert';
 import Button from '../components/Button';
 import Card from '../components/Card';
@@ -73,6 +73,9 @@ export default function Login() {
                             </div>
                         </form>
                     </Card>
+                    <p className="text-center mt-3">
+                        Não tem conta? <Link to="/cadastro">Criar conta</Link>
+                    </p>
                 </div>
             </div>
         </div>
