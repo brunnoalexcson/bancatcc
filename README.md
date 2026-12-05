@@ -12,6 +12,7 @@ O aluno cadastra o TCC e envia as versões do PDF, o orientador aprova a versão
 
 - React (criado com Vite) + TypeScript (`strict`)
 - Bootstrap 5
+- Bootstrap Icons
 - React Router
 - JSON Server 0.17.4 (API REST simulada a partir do `db.json`)
 
@@ -46,6 +47,7 @@ Todos os usuários usam a senha **`123`**.
 |---|---|---|
 | Aluno | Ana Clara | anaclara@pucgo.br |
 | Aluno | Bruno Henrique | bruno@pucgo.br |
+| Aluno (sem TCC) | Larissa Souza | larissa@pucgo.br |
 | Professor | Carlos Lima | carlos@pucgo.br |
 | Professor | Ryan Augusto | ryan@pucgo.br |
 | Professor | Cláudio Neto | claudio@pucgo.br |
@@ -58,6 +60,37 @@ O banco já vem populado para demonstrar as telas:
 
 - **TCC 1** (Ana Clara): apto para banca, com uma versão do PDF rejeitada (v1) e uma aprovada (v2). Possui uma banca **solicitada**, aguardando confirmação do coordenador.
 - **TCC 2** (Bruno Henrique): banca **realizada**, com as avaliações dos três membros titulares registradas e resultado **APROVADO** (nota final 8,5).
+- **Larissa Souza:** aluna sem TCC, para demonstrar o fluxo completo desde o cadastro do TCC (RF05) até o resultado da banca.
+
+## Telas e rotas
+
+| Rota | Página | Perfil | Requisitos |
+|---|---|---|---|
+| `/login` | `Login.tsx` | Todos | RF01 |
+| `/meu-tcc` | `PainelAluno.tsx` | Aluno | RF05 |
+| `/envio-pdf` | `EnvioPdf.tsx` | Aluno | RF06, RF07, RF08 |
+| `/solicitar-banca` | `SolicitarBanca.tsx` | Aluno | RF10, RF11 |
+| `/orientandos` | `Orientandos.tsx` | Professor | RF08, RF09 |
+| `/minhas-bancas` | `AvaliacaoBanca.tsx` | Professor | RF13, RF14 |
+| `/agenda` | `AgendaBancas.tsx` | Coordenador | RF11, RF12 |
+| `/salas` | `Salas.tsx` | Coordenador | RF02 |
+| `/periodos` | `Periodos.tsx` | Coordenador | RF03 |
+| `/professores` | `Professores.tsx` | Coordenador | RF04 |
+
+Depois do login, cada perfil abre a sua tela inicial (aluno: `/meu-tcc`; professor: `/orientandos`; coordenador: `/agenda`). Sem login, qualquer endereço leva a `/login`; a rota de outro perfil leva à tela inicial do próprio perfil.
+
+## Regras das telas
+
+- **Login simulado (RF01):** o login busca o usuário em `/usuarios` pelo e-mail e pela senha. Os dados de quem entrou (sem a senha) ficam no `localStorage`, e as rotas de cada perfil são protegidas no `App.tsx`.
+- **Presidente da banca:** é sempre o orientador do TCC, com o convite já aceito. O aluno escolhe os dois avaliadores e o suplente, todos diferentes entre si e do orientador.
+- **Conflito de sala (RF11):** verificado ao solicitar, ao confirmar e ao reagendar uma banca. Bancas canceladas não ocupam a sala, e bancas remotas não usam sala.
+- **Reagendamento:** muda a banca para `REAGENDADA`; o coordenador confirma o novo horário.
+- **Status do TCC:** aprovar a versão `PRE_BANCA` → `APTO_BANCA`; confirmar a banca → `AGENDADO`; cancelar a banca → volta para `APTO_BANCA`; resultado da banca → `APROVADO`, `APROVADO_COM_RESSALVAS` ou `REPROVADO`.
+- **Avaliação (RF13 e RF14):** só os titulares (presidente e avaliadores) avaliam, e só bancas confirmadas. Quando o último titular registra a nota, a banca passa para `REALIZADA`, com a média e o resultado.
+- **Exclusões bloqueadas:** não é possível excluir sala com bancas, período com TCCs nem professor que orienta TCC ou participa de banca. O JSON Server 0.17 apaga em cascata os registros que apontam para o item excluído (excluir um período apagaria os TCCs dele).
+- **Arquivo PDF:** além dos metadados, é gravado o hash SHA-256 do arquivo, calculado no navegador.
+- **Componente `Spinner`:** componente a mais, para o feedback de carregamento pedido na seção 5.6 do enunciado.
+- **Layout responsivo:** em telas pequenas, o menu lateral fica acima do conteúdo e as tabelas rolam na horizontal.
 
 ## Decisões e extensões do MER
 
@@ -93,24 +126,24 @@ Assim, o que a API devolve corresponde ao que as interfaces descrevem: um campo 
 
 | ID | Requisito | Tipo | Status |
 |---|---|---|---|
-| RF01 | Login | Obrigatório | ⏳ Pendente |
-| RF02 | Manter salas | Obrigatório | ⏳ Pendente |
-| RF03 | Manter períodos letivos | Obrigatório | ⏳ Pendente |
-| RF04 | Manter professores | Obrigatório | ⏳ Pendente |
-| RF05 | Cadastrar TCC | Obrigatório | ⏳ Pendente |
-| RF06 | Enviar PDF | Obrigatório | ⏳ Pendente |
-| RF07 | Validar arquivo | Obrigatório | ⏳ Pendente |
-| RF08 | Histórico de versões | Obrigatório | ⏳ Pendente |
-| RF09 | Aprovar ou rejeitar PDF | Obrigatório | ⏳ Pendente |
-| RF10 | Solicitar banca | Obrigatório | ⏳ Pendente |
-| RF11 | Verificar conflito de sala | Obrigatório | ⏳ Pendente |
-| RF12 | Agenda de bancas | Obrigatório | ⏳ Pendente |
-| RF13 | Registrar avaliação | Obrigatório | ⏳ Pendente |
-| RF14 | Calcular resultado | Obrigatório | ⏳ Pendente |
-| RF15 | Disponibilidade do professor | Bônus | ⏳ Pendente |
-| RF16 | Gerar ata | Bônus | ⏳ Pendente |
-| RF17 | Notificações | Bônus | ⏳ Pendente |
-| RF18 | Painel inicial | Bônus | ⏳ Pendente |
+| RF01 | Login | Obrigatório | ✅ Implementado |
+| RF02 | Manter salas | Obrigatório | ✅ Implementado |
+| RF03 | Manter períodos letivos | Obrigatório | ✅ Implementado |
+| RF04 | Manter professores | Obrigatório | ✅ Implementado |
+| RF05 | Cadastrar TCC | Obrigatório | ✅ Implementado |
+| RF06 | Enviar PDF | Obrigatório | ✅ Implementado |
+| RF07 | Validar arquivo | Obrigatório | ✅ Implementado |
+| RF08 | Histórico de versões | Obrigatório | ✅ Implementado |
+| RF09 | Aprovar ou rejeitar PDF | Obrigatório | ✅ Implementado |
+| RF10 | Solicitar banca | Obrigatório | ✅ Implementado |
+| RF11 | Verificar conflito de sala | Obrigatório | ✅ Implementado |
+| RF12 | Agenda de bancas | Obrigatório | ✅ Implementado |
+| RF13 | Registrar avaliação | Obrigatório | ✅ Implementado |
+| RF14 | Calcular resultado | Obrigatório | ✅ Implementado |
+| RF15 | Disponibilidade do professor | Bônus | ❌ Não implementado |
+| RF16 | Gerar ata | Bônus | ❌ Não implementado |
+| RF17 | Notificações | Bônus | ❌ Não implementado |
+| RF18 | Painel inicial | Bônus | 🟡 Parcial — indicadores de bancas solicitadas, confirmadas e realizadas na agenda do coordenador e próximo passo no painel do aluno |
 
 ## Histórico de versões
 
@@ -128,3 +161,5 @@ Assim, o que a API devolve corresponde ao que as interfaces descrevem: um campo 
 | 03/12/2026 | 17:50 | Completa services com buscas específicas e services de alunos, arquivos, membros e avaliações | Novos `alunoService`, `arquivoService`, `membroBancaService` e `avaliacaoService`. Buscas específicas: login por e-mail e senha (RF01), aluno e professor pelo usuário logado, TCCs por aluno e por orientador, histórico de versões ordenado (RF08), bancas por status, por sala (RF11) e por TCC, e bancas detalhadas com `_expand`/`_embed`. Encerra a fase de services. |
 | 04/12/2026 | 00:50 | Cria componentes básicos e instala Bootstrap Icons | Pasta `src/components/` com os 12 componentes do PDF (`Button`, `Input`, `Select`, `TextArea`, `FileInput`, `Badge`, `Card`, `Table`, `Modal`, `Alert`, `Navbar` e `Sidebar`) e o `Spinner` (extra, para o feedback de carregamento exigido no PDF). Props tipadas em interfaces, eventos com `ChangeEvent`, validação com `is-invalid`, `Badge` com cor automática por status e `Table` genérica. Instalação e import dos Bootstrap Icons no `main.tsx`. |
 | 05/12/2026 | 00:43 | Cria páginas, login e rotas por perfil com os requisitos RF01 a RF14 | Pasta `src/pages/` com as 10 telas (login, painel do aluno, envio do PDF, solicitação de banca, orientandos, minhas bancas, agenda, salas, períodos e professores), `authService` com a sessão no `localStorage`, rotas protegidas por perfil no `App.tsx` com `BrowserRouter` no `main.tsx`, menu lateral responsivo, regra `existeConflitoDeHorario` (RF11) nos models e buscas `listarComUsuario` e `listar` nos services. Exclusão bloqueada para sala, período e professor com vínculos. |
+| 05/12/2026 | 01:01 | Restaura dados iniciais do db.json e mantém a aluna sem TCC para demonstração | `db.json` volta aos dados iniciais (sem os dados de teste gravados pelo JSON Server no commit anterior e com a formatação original), mantendo a aluna Larissa Souza (sem TCC) para demonstrar o RF05. |
+| 05/12/2026 | 01:04 | Finaliza README com requisitos implementados, telas e regras | README com o status dos requisitos RF01–RF18, as telas e rotas de cada perfil, as regras das telas, a aluna Larissa nos usuários e dados de teste e o Bootstrap Icons nas tecnologias. |
