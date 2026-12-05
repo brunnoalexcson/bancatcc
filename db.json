@@ -1,426 +1,386 @@
 {
-  "usuarios": [
-    {
-      "id": 1,
-      "nome": "Ana Clara",
-      "email": "anaclara@pucgo.br",
-      "senha": "123",
-      "perfil": "ALUNO",
-      "ativo": true,
-      "criadoEm": "2026-08-01T09:00:00"
-    },
-    {
-      "id": 2,
-      "nome": "Carlos Lima",
-      "email": "carlos@pucgo.br",
-      "senha": "123",
-      "perfil": "PROFESSOR",
-      "ativo": true,
-      "criadoEm": "2026-09-01T09:00:00"
-    },
-    {
-      "id": 3,
-      "nome": "Ana Flávia",
-      "email": "anaflavia@pucgo.br",
-      "senha": "123",
-      "perfil": "COORDENADOR",
-      "ativo": true,
-      "criadoEm": "2026-10-01T09:00:00"
-    },
-    {
-      "id": 4,
-      "nome": "Bruno Henrique",
-      "email": "bruno@pucgo.br",
-      "senha": "123",
-      "perfil": "ALUNO",
-      "ativo": true,
-      "criadoEm": "2026-08-01T09:00:00"
-    },
-    {
-      "id": 5,
-      "nome": "Ryan Augusto",
-      "email": "ryan@pucgo.br",
-      "senha": "123",
-      "perfil": "PROFESSOR",
-      "ativo": true,
-      "criadoEm": "2026-07-01T09:00:00"
-    },
-    {
-      "id": 6,
-      "nome": "Cláudio Neto",
-      "email": "claudio@pucgo.br",
-      "senha": "123",
-      "perfil": "PROFESSOR",
-      "ativo": true,
-      "criadoEm": "2026-10-10T10:00:00"
-    },
-    {
-      "id": 7,
-      "nome": "Pierluigi Francesco",
-      "email": "pierluigi@ufg.br",
-      "senha": "123",
-      "perfil": "PROFESSOR",
-      "ativo": true,
-      "criadoEm": "2026-09-01T09:00:00"
-    },
-    {
-      "id": 8,
-      "nome": "Larissa Souza",
-      "email": "larissa@pucgo.br",
-      "senha": "123",
-      "perfil": "ALUNO",
-      "ativo": true,
-      "criadoEm": "2026-08-01T09:00:00"
-    }
-  ],
-  "cursos": [
-    {
-      "id": 1,
-      "nome": "Ciência da Computação",
-      "codigo": "CC",
-      "coordenadorId": 3
-    },
-    {
-      "id": 2,
-      "nome": "Engenharia de Computação",
-      "codigo": "EC",
-      "coordenadorId": 3
-    },
-    {
-      "id": 3,
-      "nome": "Análise e Desenvolvimento de Sistemas",
-      "codigo": "ADS",
-      "coordenadorId": 3
-    },
-    {
-      "id": 4,
-      "nome": "Ciência de Dados e Inteligência Artificial",
-      "codigo": "CDI",
-      "coordenadorId": 3
-    },
-    {
-      "id": 5,
-      "nome": "Big Data e Inteligência Artificial",
-      "codigo": "BDIA",
-      "coordenadorId": 3
-    }
-  ],
-  "alunos": [
-    {
-      "id": 1,
-      "usuarioId": 1,
-      "cursoId": 1,
-      "matricula": "202400001"
-    },
-    {
-      "id": 2,
-      "usuarioId": 4,
-      "cursoId": 3,
-      "matricula": "202400002"
-    },
-    {
-      "id": 3,
-      "usuarioId": 8,
-      "cursoId": 4,
-      "matricula": "202400003"
-    }
-  ],
-  "professores": [
-    {
-      "id": 1,
-      "usuarioId": 2,
-      "siape": "1234567",
-      "titulacao": "ESPECIALISTA",
-      "areaAtuacao": "Inteligência Artificial",
-      "externo": false,
-      "instituicaoOrigem": "PUC-GO"
-    },
-    {
-      "id": 2,
-      "usuarioId": 5,
-      "siape": "2345678",
-      "titulacao": "MESTRE",
-      "areaAtuacao": "Engenharia de Software",
-      "externo": false,
-      "instituicaoOrigem": "PUC-GO"
-    },
-    {
-      "id": 3,
-      "usuarioId": 6,
-      "siape": "3456789",
-      "titulacao": "DOUTOR",
-      "areaAtuacao": "Redes de Computadores",
-      "externo": false,
-      "instituicaoOrigem": "PUC-GO"
-    },
-    {
-      "id": 4,
-      "usuarioId": 7,
-      "siape": "4567890",
-      "titulacao": "DOUTOR",
-      "areaAtuacao": "Banco de Dados",
-      "externo": true,
-      "instituicaoOrigem": "UFG"
-    }
-  ],
-  "periodos": [
-    {
-      "id": 1,
-      "descricao": "2026-2",
-      "inicioAgendamento": "2026-11-16",
-      "fimAgendamento": "2026-12-18",
-      "prazoEnvioPreBanca": "2026-11-13",
-      "prazoEnvioVersaoFinal": "2026-12-23"
-    }
-  ],
-  "tccs": [
-    {
-      "id": 1,
-      "alunoId": 1,
-      "orientadorId": 1,
-      "coorientadorId": 2,
-      "periodoId": 1,
-      "titulo": "Classificação de imagens de raio-X de tórax com redes neurais",
-      "resumo": "Este trabalho aplica redes neurais convolucionais para classificar imagens de raio-X de tórax, auxiliando na identificação de casos de pneumonia. O modelo é treinado com uma base pública de imagens e avaliado por métricas como acurácia, precisão e revocação.",
-      "palavrasChave": "redes neurais, visão computacional, raio-X, saúde",
-      "status": "APTO_BANCA",
-      "criadoEm": "2026-09-10T10:00:00"
-    },
-    {
-      "id": 2,
-      "alunoId": 2,
-      "orientadorId": 3,
-      "periodoId": 1,
-      "titulo": "Monitoramento de redes locais com SNMP e painel web em tempo real",
-      "resumo": "Este trabalho desenvolve uma ferramenta que coleta dados de dispositivos de rede via SNMP e os exibe em um painel web, permitindo identificar falhas e gargalos de forma rápida.",
-      "palavrasChave": "redes de computadores, SNMP, monitoramento, dashboard",
-      "status": "APROVADO",
-      "criadoEm": "2026-10-15T10:00:00"
-    },
-    {
-      "alunoId": 3,
-      "orientadorId": 1,
-      "coorientadorId": 4,
-      "periodoId": 1,
-      "titulo": "asd",
-      "resumo": "dasd",
-      "palavrasChave": "3123",
-      "status": "EM_ANDAMENTO",
-      "criadoEm": "2026-12-05T03:29:32.021Z",
-      "id": 3
-    }
-  ],
-  "arquivos": [
-    {
-      "id": 1,
-      "tccId": 1,
-      "enviadoPorId": 1,
-      "tipo": "PRE_BANCA",
-      "versao": 1,
-      "nomeOriginal": "tcc_anaclara_v1.pdf",
-      "mimeType": "application/pdf",
-      "tamanhoBytes": 4300000,
-      "hashSha256": "09989ead4518934524896f0bc7ecff5830b130095d258e2448d2be818cfab460",
-      "enviadoEm": "2026-11-05T21:05:00",
-      "status": "REJEITADO",
-      "observacao": "Primeira versão completa para a pré-banca."
-    },
-    {
-      "id": 2,
-      "tccId": 1,
-      "enviadoPorId": 1,
-      "tipo": "PRE_BANCA",
-      "versao": 2,
-      "nomeOriginal": "tcc_anaclara_v2.pdf",
-      "mimeType": "application/pdf",
-      "tamanhoBytes": 4800000,
-      "hashSha256": "767da6a20169e44026303f17507003dbc34bb2555e52b636ce79b1346e42ad45",
-      "enviadoEm": "2026-11-10T10:32:00",
-      "status": "APROVADO_ORIENTADOR",
-      "observacao": "Ajustei a seção de resultados conforme a reunião."
-    },
-    {
-      "id": 3,
-      "tccId": 2,
-      "enviadoPorId": 4,
-      "tipo": "PRE_BANCA",
-      "versao": 1,
-      "nomeOriginal": "tcc_bruno_v1.pdf",
-      "mimeType": "application/pdf",
-      "tamanhoBytes": 3100000,
-      "hashSha256": "716a239b7c8b11d4e623561a45830813930f1fafa52a6923ed73660bb2c06f23",
-      "enviadoEm": "2026-11-06T18:20:00",
-      "status": "APROVADO_ORIENTADOR",
-      "observacao": "Versão final para a pré-banca."
-    },
-    {
-      "tccId": 3,
-      "enviadoPorId": 8,
-      "tipo": "VERSAO_FINAL",
-      "versao": 1,
-      "nomeOriginal": "atividade-10-seguranca-protecao (1).pdf",
-      "mimeType": "application/pdf",
-      "tamanhoBytes": 75489,
-      "hashSha256": "fb23513562e0ffecad7cc44f357de1ae410d891e30d71e97d8115a84904ce438",
-      "enviadoEm": "2026-12-05T03:29:49.111Z",
-      "status": "PENDENTE",
-      "observacao": "asd",
-      "id": 4
-    },
-    {
-      "tccId": 3,
-      "enviadoPorId": 8,
-      "tipo": "PRE_BANCA",
-      "versao": 2,
-      "nomeOriginal": "Atividade_9_SO_Redes_SO_Distribuidos (1).pdf",
-      "mimeType": "application/pdf",
-      "tamanhoBytes": 81635,
-      "hashSha256": "49fa8b91811403e0bcb96dbc7881096b6924a9d6c12ae8855a979a870901c356",
-      "enviadoEm": "2026-12-05T03:29:57.753Z",
-      "status": "PENDENTE",
-      "observacao": "asd",
-      "id": 5
-    }
-  ],
-  "salas": [
-    {
-      "id": 1,
-      "nome": "Sala 204",
-      "bloco": "Área 2 - Bloco C",
-      "capacidade": 30,
-      "possuiProjetor": true
-    },
-    {
-      "id": 2,
-      "nome": "Laboratório 110",
-      "bloco": "Área 3 - Bloco B",
-      "capacidade": 25,
-      "possuiProjetor": true
-    },
-    {
-      "id": 3,
-      "nome": "Sala 001",
-      "bloco": "Área 4 - Bloco A",
-      "capacidade": 15,
-      "possuiProjetor": false
-    }
-  ],
-  "disponibilidades": [],
-  "bancas": [
-    {
-      "id": 1,
-      "tccId": 1,
-      "salaId": 1,
-      "arquivoAvaliadoId": 2,
-      "dataHoraInicio": "2026-12-10T10:00:00",
-      "duracaoMinutos": 90,
-      "modalidade": "PRESENCIAL",
-      "status": "SOLICITADA",
-      "criadoEm": "2026-11-18T14:00:00"
-    },
-    {
-      "id": 2,
-      "tccId": 2,
-      "salaId": 2,
-      "arquivoAvaliadoId": 3,
-      "dataHoraInicio": "2026-11-25T14:00:00",
-      "duracaoMinutos": 90,
-      "modalidade": "PRESENCIAL",
-      "status": "REALIZADA",
-      "notaFinal": 8.5,
-      "resultado": "APROVADO",
-      "criadoEm": "2026-11-16T09:00:00"
-    }
-  ],
-  "membrosBanca": [
-    {
-      "id": 1,
-      "bancaId": 1,
-      "professorId": 1,
-      "papel": "PRESIDENTE",
-      "statusConvite": "ACEITO",
-      "respondidoEm": "2026-11-18T15:00:00"
-    },
-    {
-      "id": 2,
-      "bancaId": 1,
-      "professorId": 3,
-      "papel": "AVALIADOR",
-      "statusConvite": "PENDENTE"
-    },
-    {
-      "id": 3,
-      "bancaId": 1,
-      "professorId": 4,
-      "papel": "AVALIADOR",
-      "statusConvite": "PENDENTE"
-    },
-    {
-      "id": 4,
-      "bancaId": 1,
-      "professorId": 2,
-      "papel": "SUPLENTE",
-      "statusConvite": "PENDENTE"
-    },
-    {
-      "id": 5,
-      "bancaId": 2,
-      "professorId": 3,
-      "papel": "PRESIDENTE",
-      "statusConvite": "ACEITO",
-      "respondidoEm": "2026-11-16T10:00:00"
-    },
-    {
-      "id": 6,
-      "bancaId": 2,
-      "professorId": 1,
-      "papel": "AVALIADOR",
-      "statusConvite": "ACEITO",
-      "respondidoEm": "2026-11-16T14:30:00"
-    },
-    {
-      "id": 7,
-      "bancaId": 2,
-      "professorId": 4,
-      "papel": "AVALIADOR",
-      "statusConvite": "ACEITO",
-      "respondidoEm": "2026-11-17T09:15:00"
-    },
-    {
-      "id": 8,
-      "bancaId": 2,
-      "professorId": 2,
-      "papel": "SUPLENTE",
-      "statusConvite": "ACEITO",
-      "respondidoEm": "2026-11-17T11:00:00"
-    }
-  ],
-  "avaliacoes": [
-    {
-      "id": 1,
-      "membroBancaId": 5,
-      "nota": 9,
-      "parecer": "Trabalho bem estruturado e com ferramenta funcional. A coleta via SNMP está bem documentada e o painel atende ao objetivo proposto.",
-      "exigeCorrecoes": false,
-      "registradaEm": "2026-11-25T15:40:00"
-    },
-    {
-      "id": 2,
-      "membroBancaId": 6,
-      "nota": 8.5,
-      "parecer": "Boa fundamentação teórica e apresentação clara. Sugiro, para trabalhos futuros, incluir testes de carga com mais dispositivos monitorados.",
-      "exigeCorrecoes": false,
-      "registradaEm": "2026-11-25T15:45:00"
-    },
-    {
-      "id": 3,
-      "membroBancaId": 7,
-      "nota": 8,
-      "parecer": "Solução adequada ao problema. A discussão dos resultados poderia ser mais aprofundada, mas não compromete o trabalho.",
-      "exigeCorrecoes": false,
-      "registradaEm": "2026-11-25T15:50:00"
-    }
-  ],
-  "atas": [],
-  "notificacoes": []
+    "usuarios": [
+        {
+            "id": 1,
+            "nome": "Ana Clara",
+            "email": "anaclara@pucgo.br",
+            "senha": "123",
+            "perfil": "ALUNO",
+            "ativo": true,
+            "criadoEm": "2026-08-01T09:00:00"
+        },
+        {
+            "id": 2,
+            "nome": "Carlos Lima",
+            "email": "carlos@pucgo.br",
+            "senha": "123",
+            "perfil": "PROFESSOR",
+            "ativo": true,
+            "criadoEm": "2026-09-01T09:00:00"
+        },
+        {
+            "id": 3,
+            "nome": "Ana Flávia",
+            "email": "anaflavia@pucgo.br",
+            "senha": "123",
+            "perfil": "COORDENADOR",
+            "ativo": true,
+            "criadoEm": "2026-10-01T09:00:00"
+        },
+        {
+            "id": 4,
+            "nome": "Bruno Henrique",
+            "email": "bruno@pucgo.br",
+            "senha": "123",
+            "perfil": "ALUNO",
+            "ativo": true,
+            "criadoEm": "2026-08-01T09:00:00"
+        },
+        {
+            "id": 5,
+            "nome": "Ryan Augusto",
+            "email": "ryan@pucgo.br",
+            "senha": "123",
+            "perfil": "PROFESSOR",
+            "ativo": true,
+            "criadoEm": "2026-07-01T09:00:00"
+        },
+        {
+            "id": 6,
+            "nome": "Cláudio Neto",
+            "email": "claudio@pucgo.br",
+            "senha": "123",
+            "perfil": "PROFESSOR",
+            "ativo": true,
+            "criadoEm": "2026-10-10T10:00:00"
+        },
+        {
+            "id": 7,
+            "nome": "Pierluigi Francesco",
+            "email": "pierluigi@ufg.br",
+            "senha": "123",
+            "perfil": "PROFESSOR",
+            "ativo": true,
+            "criadoEm": "2026-09-01T09:00:00"
+        },
+        {
+            "id": 8,
+            "nome": "Larissa Souza",
+            "email": "larissa@pucgo.br",
+            "senha": "123",
+            "perfil": "ALUNO",
+            "ativo": true,
+            "criadoEm": "2026-08-01T09:00:00"
+        }
+    ],
+    "cursos": [
+        {
+            "id": 1,
+            "nome": "Ciência da Computação",
+            "codigo": "CC",
+            "coordenadorId": 3
+        },
+        {
+            "id": 2,
+            "nome": "Engenharia de Computação",
+            "codigo": "EC",
+            "coordenadorId": 3
+        },
+        {
+            "id": 3,
+            "nome": "Análise e Desenvolvimento de Sistemas",
+            "codigo": "ADS",
+            "coordenadorId": 3
+        },
+        {
+            "id": 4,
+            "nome": "Ciência de Dados e Inteligência Artificial",
+            "codigo": "CDI",
+            "coordenadorId": 3
+        },
+        {
+            "id": 5,
+            "nome": "Big Data e Inteligência Artificial",
+            "codigo": "BDIA",
+            "coordenadorId": 3
+        }
+    ],
+    "alunos": [
+        {
+            "id": 1,
+            "usuarioId": 1,
+            "cursoId": 1,
+            "matricula": "202400001"
+        },
+        {
+            "id": 2,
+            "usuarioId": 4,
+            "cursoId": 3,
+            "matricula": "202400002"
+        },
+        {
+            "id": 3,
+            "usuarioId": 8,
+            "cursoId": 4,
+            "matricula": "202400003"
+        }
+    ],
+    "professores": [
+        {
+            "id": 1,
+            "usuarioId": 2,
+            "siape": "1234567",
+            "titulacao": "ESPECIALISTA",
+            "areaAtuacao": "Inteligência Artificial",
+            "externo": false,
+            "instituicaoOrigem": "PUC-GO"
+        },
+        {
+            "id": 2,
+            "usuarioId": 5,
+            "siape": "2345678",
+            "titulacao": "MESTRE",
+            "areaAtuacao": "Engenharia de Software",
+            "externo": false,
+            "instituicaoOrigem": "PUC-GO"
+        },
+        {
+            "id": 3,
+            "usuarioId": 6,
+            "siape": "3456789",
+            "titulacao": "DOUTOR",
+            "areaAtuacao": "Redes de Computadores",
+            "externo": false,
+            "instituicaoOrigem": "PUC-GO"
+        },
+        {
+            "id": 4,
+            "usuarioId": 7,
+            "siape": "4567890",
+            "titulacao": "DOUTOR",
+            "areaAtuacao": "Banco de Dados",
+            "externo": true,
+            "instituicaoOrigem": "UFG"
+        }
+    ],
+    "periodos": [
+        {
+            "id": 1,
+            "descricao": "2026-2",
+            "inicioAgendamento": "2026-11-16",
+            "fimAgendamento": "2026-12-18",
+            "prazoEnvioPreBanca": "2026-11-13",
+            "prazoEnvioVersaoFinal": "2026-12-23"
+        }
+    ],
+    "tccs": [
+        {
+            "id": 1,
+            "alunoId": 1,
+            "orientadorId": 1,
+            "coorientadorId": 2,
+            "periodoId": 1,
+            "titulo": "Classificação de imagens de raio-X de tórax com redes neurais",
+            "resumo": "Este trabalho aplica redes neurais convolucionais para classificar imagens de raio-X de tórax, auxiliando na identificação de casos de pneumonia. O modelo é treinado com uma base pública de imagens e avaliado por métricas como acurácia, precisão e revocação.",
+            "palavrasChave": "redes neurais, visão computacional, raio-X, saúde",
+            "status": "APTO_BANCA",
+            "criadoEm": "2026-09-10T10:00:00"
+        },
+        {
+            "id": 2,
+            "alunoId": 2,
+            "orientadorId": 3,
+            "periodoId": 1,
+            "titulo": "Monitoramento de redes locais com SNMP e painel web em tempo real",
+            "resumo": "Este trabalho desenvolve uma ferramenta que coleta dados de dispositivos de rede via SNMP e os exibe em um painel web, permitindo identificar falhas e gargalos de forma rápida.",
+            "palavrasChave": "redes de computadores, SNMP, monitoramento, dashboard",
+            "status": "APROVADO",
+            "criadoEm": "2026-10-15T10:00:00"
+        }
+    ],
+    "arquivos": [
+        {
+            "id": 1,
+            "tccId": 1,
+            "enviadoPorId": 1,
+            "tipo": "PRE_BANCA",
+            "versao": 1,
+            "nomeOriginal": "tcc_anaclara_v1.pdf",
+            "mimeType": "application/pdf",
+            "tamanhoBytes": 4300000,
+            "hashSha256": "09989ead4518934524896f0bc7ecff5830b130095d258e2448d2be818cfab460",
+            "enviadoEm": "2026-11-05T21:05:00",
+            "status": "REJEITADO",
+            "observacao": "Primeira versão completa para a pré-banca."
+        },
+        {
+            "id": 2,
+            "tccId": 1,
+            "enviadoPorId": 1,
+            "tipo": "PRE_BANCA",
+            "versao": 2,
+            "nomeOriginal": "tcc_anaclara_v2.pdf",
+            "mimeType": "application/pdf",
+            "tamanhoBytes": 4800000,
+            "hashSha256": "767da6a20169e44026303f17507003dbc34bb2555e52b636ce79b1346e42ad45",
+            "enviadoEm": "2026-11-10T10:32:00",
+            "status": "APROVADO_ORIENTADOR",
+            "observacao": "Ajustei a seção de resultados conforme a reunião."
+        },
+        {
+            "id": 3,
+            "tccId": 2,
+            "enviadoPorId": 4,
+            "tipo": "PRE_BANCA",
+            "versao": 1,
+            "nomeOriginal": "tcc_bruno_v1.pdf",
+            "mimeType": "application/pdf",
+            "tamanhoBytes": 3100000,
+            "hashSha256": "716a239b7c8b11d4e623561a45830813930f1fafa52a6923ed73660bb2c06f23",
+            "enviadoEm": "2026-11-06T18:20:00",
+            "status": "APROVADO_ORIENTADOR",
+            "observacao": "Versão final para a pré-banca."
+        }
+    ],
+    "salas": [
+        {
+            "id": 1,
+            "nome": "Sala 204",
+            "bloco": "Área 2 - Bloco C",
+            "capacidade": 30,
+            "possuiProjetor": true
+        },
+        {
+            "id": 2,
+            "nome": "Laboratório 110",
+            "bloco": "Área 3 - Bloco B",
+            "capacidade": 25,
+            "possuiProjetor": true
+        },
+        {
+            "id": 3,
+            "nome": "Sala 001",
+            "bloco": "Área 4 - Bloco A",
+            "capacidade": 15,
+            "possuiProjetor": false
+        }
+    ],
+    "disponibilidades": [],
+    "bancas": [
+        {
+            "id": 1,
+            "tccId": 1,
+            "salaId": 1,
+            "arquivoAvaliadoId": 2,
+            "dataHoraInicio": "2026-12-10T10:00:00",
+            "duracaoMinutos": 90,
+            "modalidade": "PRESENCIAL",
+            "status": "SOLICITADA",
+            "criadoEm": "2026-11-18T14:00:00"
+        },
+        {
+            "id": 2,
+            "tccId": 2,
+            "salaId": 2,
+            "arquivoAvaliadoId": 3,
+            "dataHoraInicio": "2026-11-25T14:00:00",
+            "duracaoMinutos": 90,
+            "modalidade": "PRESENCIAL",
+            "status": "REALIZADA",
+            "notaFinal": 8.5,
+            "resultado": "APROVADO",
+            "criadoEm": "2026-11-16T09:00:00"
+        }
+    ],
+    "membrosBanca": [
+        {
+            "id": 1,
+            "bancaId": 1,
+            "professorId": 1,
+            "papel": "PRESIDENTE",
+            "statusConvite": "ACEITO",
+            "respondidoEm": "2026-11-18T15:00:00"
+        },
+        {
+            "id": 2,
+            "bancaId": 1,
+            "professorId": 3,
+            "papel": "AVALIADOR",
+            "statusConvite": "PENDENTE"
+        },
+        {
+            "id": 3,
+            "bancaId": 1,
+            "professorId": 4,
+            "papel": "AVALIADOR",
+            "statusConvite": "PENDENTE"
+        },
+        {
+            "id": 4,
+            "bancaId": 1,
+            "professorId": 2,
+            "papel": "SUPLENTE",
+            "statusConvite": "PENDENTE"
+        },
+        {
+            "id": 5,
+            "bancaId": 2,
+            "professorId": 3,
+            "papel": "PRESIDENTE",
+            "statusConvite": "ACEITO",
+            "respondidoEm": "2026-11-16T10:00:00"
+        },
+        {
+            "id": 6,
+            "bancaId": 2,
+            "professorId": 1,
+            "papel": "AVALIADOR",
+            "statusConvite": "ACEITO",
+            "respondidoEm": "2026-11-16T14:30:00"
+        },
+        {
+            "id": 7,
+            "bancaId": 2,
+            "professorId": 4,
+            "papel": "AVALIADOR",
+            "statusConvite": "ACEITO",
+            "respondidoEm": "2026-11-17T09:15:00"
+        },
+        {
+            "id": 8,
+            "bancaId": 2,
+            "professorId": 2,
+            "papel": "SUPLENTE",
+            "statusConvite": "ACEITO",
+            "respondidoEm": "2026-11-17T11:00:00"
+        }
+    ],
+    "avaliacoes": [
+        {
+            "id": 1,
+            "membroBancaId": 5,
+            "nota": 9.0,
+            "parecer": "Trabalho bem estruturado e com ferramenta funcional. A coleta via SNMP está bem documentada e o painel atende ao objetivo proposto.",
+            "exigeCorrecoes": false,
+            "registradaEm": "2026-11-25T15:40:00"
+        },
+        {
+            "id": 2,
+            "membroBancaId": 6,
+            "nota": 8.5,
+            "parecer": "Boa fundamentação teórica e apresentação clara. Sugiro, para trabalhos futuros, incluir testes de carga com mais dispositivos monitorados.",
+            "exigeCorrecoes": false,
+            "registradaEm": "2026-11-25T15:45:00"
+        },
+        {
+            "id": 3,
+            "membroBancaId": 7,
+            "nota": 8.0,
+            "parecer": "Solução adequada ao problema. A discussão dos resultados poderia ser mais aprofundada, mas não compromete o trabalho.",
+            "exigeCorrecoes": false,
+            "registradaEm": "2026-11-25T15:50:00"
+        }
+    ],
+    "atas": [],
+    "notificacoes": []
 }
