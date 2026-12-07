@@ -52,7 +52,7 @@ export default function Cadastro() {
         cursoService.listar()
             .then(setCursos)
             .catch((e: Error) => setErro(e.message));
-    }, [mensagem]);
+    }, []);
 
     function alterar(evento: ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
         setForm({ ...form, [evento.target.name]: evento.target.value });
@@ -103,27 +103,42 @@ export default function Cadastro() {
         const email = form.email.trim();
         setEnviando(true);
         setErro('');
-        usuarioService.listar()
-            .then((usuarios) => {
-                if (usuarios.some((u) => u.email === email)) {
-                    throw new Error('Já existe uma conta com esse e-mail.');
+        Promise.all([usuarioService.listar(), alunoService.listar(), professorService.listar()])
+            .then(([usuarios, alunos, professores]) => {
+                const repetidos: Record<string, string> = {};
+                if (usuarios.some((u) => u.email.toLowerCase() === email.toLowerCase())) {
+                    repetidos.email = 'Já existe uma conta com esse e-mail.';
                 }
-                return usuarioService.criar({
-                    nome: form.nome.trim(),
-                    email,
-                    senha: form.senha,
-                    perfil: form.perfil as PerfilUsuario,
-                    ativo: true,
-                    criadoEm: new Date().toISOString()
-                });
+                if (form.perfil === 'ALUNO' && alunos.some((a) => a.matricula === form.matricula.trim())) {
+                    repetidos.matricula = 'Já existe um aluno com essa matrícula.';
+                }
+                if (form.perfil === 'PROFESSOR' && professores.some((p) => p.siape === form.siape.trim())) {
+                    repetidos.siape = 'Já existe um professor com esse SIAPE.';
+                }
+                setErros(repetidos);
+                if (Object.keys(repetidos).length > 0) {
+                    return;
+                }
+                return criarConta(email);
             })
+            .catch((e: Error) => setErro(e.message))
+            .finally(() => setEnviando(false));
+    }
+
+    function criarConta(email: string) {
+        return usuarioService.criar({
+            nome: form.nome.trim(),
+            email,
+            senha: form.senha,
+            perfil: form.perfil as PerfilUsuario,
+            ativo: true,
+            criadoEm: new Date().toISOString()
+        })
             .then((usuario) => criarDadosDoPerfil(usuario.id))
             .then(() => {
                 setMensagem('Conta criada! Volte para o login e entre com o seu e-mail e senha.');
                 setForm(formVazio);
-            })
-            .catch((e: Error) => setErro(e.message))
-            .finally(() => setEnviando(false));
+            });
     }
 
     function criarDadosDoPerfil(usuarioId: number): Promise<unknown> {

@@ -86,6 +86,8 @@ export default function Alunos() {
         }
         if (!form.matricula.trim()) {
             novosErros.matricula = 'Informe a matrícula.';
+        } else if (alunos.some((a) => a.matricula === form.matricula.trim() && a.id !== editando?.id)) {
+            novosErros.matricula = 'Já existe um aluno com essa matrícula.';
         }
         if (!form.cursoId) {
             novosErros.cursoId = 'Escolha o curso.';
@@ -95,6 +97,19 @@ export default function Alunos() {
             return;
         }
 
+        const email = form.email.trim();
+        usuarioService.listar()
+            .then((usuarios) => {
+                if (usuarios.some((u) => u.email.toLowerCase() === email.toLowerCase() && u.id !== editando?.usuarioId)) {
+                    setErros({ email: 'Já existe um usuário com esse e-mail.' });
+                    return;
+                }
+                gravar();
+            })
+            .catch((e: Error) => setErro(e.message));
+    }
+
+    function gravar() {
         const dadosAluno = {
             matricula: form.matricula.trim(),
             cursoId: Number(form.cursoId)

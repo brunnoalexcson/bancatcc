@@ -59,6 +59,8 @@ export default function Cursos() {
         }
         if (!form.codigo.trim()) {
             novosErros.codigo = 'Informe o código do curso.';
+        } else if (cursos.some((c) => c.codigo.toUpperCase() === form.codigo.trim().toUpperCase() && c.id !== editandoId)) {
+            novosErros.codigo = 'Já existe um curso com esse código.';
         }
         setErros(novosErros);
         if (Object.keys(novosErros).length > 0) {

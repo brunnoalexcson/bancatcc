@@ -90,6 +90,8 @@ export default function Professores() {
         }
         if (!form.siape.trim()) {
             novosErros.siape = 'Informe o SIAPE.';
+        } else if (professores.some((p) => p.siape === form.siape.trim() && p.id !== editando?.id)) {
+            novosErros.siape = 'Já existe um professor com esse SIAPE.';
         }
         if (!form.titulacao) {
             novosErros.titulacao = 'Escolha a titulação.';
@@ -105,6 +107,19 @@ export default function Professores() {
             return;
         }
 
+        const email = form.email.trim();
+        usuarioService.listar()
+            .then((usuarios) => {
+                if (usuarios.some((u) => u.email.toLowerCase() === email.toLowerCase() && u.id !== editando?.usuarioId)) {
+                    setErros({ email: 'Já existe um usuário com esse e-mail.' });
+                    return;
+                }
+                gravar();
+            })
+            .catch((e: Error) => setErro(e.message));
+    }
+
+    function gravar() {
         const dadosProfessor = {
             siape: form.siape.trim(),
             titulacao: form.titulacao as Titulacao,
