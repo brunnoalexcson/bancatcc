@@ -16,10 +16,12 @@ import type { Avaliacao } from '../models/Avaliacao';
 import { definirResultado } from '../models/Banca';
 import type { BancaDetalhada } from '../models/Banca';
 import type { MembroBanca } from '../models/MembroBanca';
+import type { Sala } from '../models/Sala';
 import type { Sessao } from '../services/authService';
 import { avaliacaoService } from '../services/avaliacaoService';
 import { bancaService } from '../services/bancaService';
 import { membroBancaService } from '../services/membroBancaService';
+import { salaService } from '../services/salaService';
 import { tccService } from '../services/tccService';
 
 interface Participacao {
@@ -36,6 +38,7 @@ export default function AvaliacaoBanca() {
     const [membros, setMembros] = useState<MembroBanca[]>([]);
     const [bancas, setBancas] = useState<BancaDetalhada[]>([]);
     const [avaliacoes, setAvaliacoes] = useState<Avaliacao[]>([]);
+    const [salas, setSalas] = useState<Sala[]>([]);
     const [selecionada, setSelecionada] = useState<Participacao | null>(null);
     const [form, setForm] = useState(formVazio);
     const [erros, setErros] = useState<Record<string, string>>({});
@@ -48,12 +51,14 @@ export default function AvaliacaoBanca() {
         Promise.all([
             membroBancaService.listarPorProfessor(sessao.professorId),
             bancaService.listarDetalhadas(),
-            avaliacaoService.listar()
+            avaliacaoService.listar(),
+            salaService.listar()
         ])
-            .then(([listaMembros, listaBancas, listaAvaliacoes]) => {
+            .then(([listaMembros, listaBancas, listaAvaliacoes, listaSalas]) => {
                 setMembros(listaMembros);
                 setBancas(listaBancas);
                 setAvaliacoes(listaAvaliacoes);
+                setSalas(listaSalas);
             })
             .catch((e: Error) => setErro(e.message))
             .finally(() => setCarregando(false));
@@ -145,7 +150,7 @@ export default function AvaliacaoBanca() {
                     columns={[
                         { titulo: 'Data e hora', render: (p) => new Date(p.banca.dataHoraInicio).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) },
                         { titulo: 'TCC', render: (p) => p.banca.tcc.titulo },
-                        { titulo: 'Local', render: (p) => (p.banca.sala ? p.banca.sala.nome : 'Remota') },
+                        { titulo: 'Local', render: (p) => salas.find((s) => s.id === p.banca.salaId)?.nome || 'Remota' },
                         { titulo: 'Papel', render: (p) => <Badge status={p.membro.papel} /> },
                         { titulo: 'Banca', render: (p) => <Badge status={p.banca.status} /> },
                         { titulo: 'Minha nota', render: (p) => (p.avaliacao ? p.avaliacao.nota : '—') },

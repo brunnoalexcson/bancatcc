@@ -11,8 +11,10 @@ import Table from '../components/Table';
 import type { AlunoComUsuario } from '../models/Aluno';
 import { existeConflitoDeHorario } from '../models/Banca';
 import type { BancaDetalhada } from '../models/Banca';
+import type { Sala } from '../models/Sala';
 import { alunoService } from '../services/alunoService';
 import { bancaService } from '../services/bancaService';
+import { salaService } from '../services/salaService';
 import { tccService } from '../services/tccService';
 
 const filtros = ['SOLICITADA', 'CONFIRMADA', 'REAGENDADA', 'REALIZADA', 'CANCELADA'].map((status) => ({ value: status, label: status }));
@@ -28,6 +30,7 @@ function verificarConflito(banca: BancaDetalhada, dataHora: string) {
 export default function AgendaBancas() {
     const [bancas, setBancas] = useState<BancaDetalhada[]>([]);
     const [alunos, setAlunos] = useState<AlunoComUsuario[]>([]);
+    const [salas, setSalas] = useState<Sala[]>([]);
     const [filtro, setFiltro] = useState('');
     const [reagendando, setReagendando] = useState<BancaDetalhada | null>(null);
     const [novaData, setNovaData] = useState('');
@@ -38,10 +41,11 @@ export default function AgendaBancas() {
     const [recarga, setRecarga] = useState(0);
 
     useEffect(() => {
-        Promise.all([bancaService.listarDetalhadas(), alunoService.listarComUsuario()])
-            .then(([listaBancas, listaAlunos]) => {
+        Promise.all([bancaService.listarDetalhadas(), alunoService.listarComUsuario(), salaService.listar()])
+            .then(([listaBancas, listaAlunos, listaSalas]) => {
                 setBancas(listaBancas.sort((a, b) => a.dataHoraInicio.localeCompare(b.dataHoraInicio)));
                 setAlunos(listaAlunos);
+                setSalas(listaSalas);
             })
             .catch((e: Error) => setErro(e.message))
             .finally(() => setCarregando(false));
@@ -159,7 +163,7 @@ export default function AgendaBancas() {
                         { titulo: 'Data e hora', render: (b) => new Date(b.dataHoraInicio).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) },
                         { titulo: 'Aluno', render: (b) => nomeAluno(b.tcc.alunoId) },
                         { titulo: 'Título', render: (b) => b.tcc.titulo },
-                        { titulo: 'Local', render: (b) => (b.sala ? b.sala.nome : 'Remota') },
+                        { titulo: 'Local', render: (b) => salas.find((s) => s.id === b.salaId)?.nome || 'Remota' },
                         { titulo: 'Status', render: (b) => <Badge status={b.status} /> },
                         { titulo: 'Resultado', render: (b) => (b.resultado ? <><Badge status={b.resultado} /> {b.notaFinal}</> : '—') }
                     ]}

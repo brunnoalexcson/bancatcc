@@ -2,7 +2,6 @@
 // Inclui as regras de resultado (RF14) e de conflito de horário (RF11)
 
 import type { Tcc } from './Tcc';
-import type { Sala } from './Sala';
 import type { MembroBanca } from './MembroBanca';
 
 export type ModalidadeBanca = 'PRESENCIAL' | 'REMOTA' | 'HIBRIDA';
@@ -30,7 +29,6 @@ export type NovaBanca = Omit<Banca, 'id'>;
 // Banca com os relacionamentos trazidos pelo JSON Server via _expand e _embed
 export interface BancaDetalhada extends Banca {
     tcc: Tcc;
-    sala?: Sala;
     membrosBanca: MembroBanca[];
 }
 
